@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plantastic: Automated Plant Watering System</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #1B3A2F;
+      --secondary: #2E5E4E;
+      --heading: #0F2E1D;
+      --card: rgba(255, 255, 255, 0.85);
+      --hero: rgba(255, 255, 255, 0.92);
+      --shadow: rgba(0, 0, 0, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Open Sans", sans-serif;
+      color: var(--primary);
+      background-image: url("bg.jpg");
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-attachment: fixed;
+      line-height: 1.6;
+    }
+
+    body,
+    button,
+    .section-card,
+    .hero,
+    #sidebar a {
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.12);
+    }
+
+    .menu-btn {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      z-index: 20;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 14px 30px rgba(27, 72, 41, 0.24);
+      font-family: "Poppins", sans-serif;
+      font-weight: 600;
+    }
+
+    #sidebar {
+      position: fixed;
+      top: 0;
+      left: -260px;
+      width: 240px;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 100px 20px 20px;
+      box-shadow: 10px 0 32px rgba(27, 72, 41, 0.16);
+      transition: left 0.25s ease;
+      z-index: 18;
+    }
+
+    #sidebar.show {
+      left: 0;
+    }
+
+    #sidebar a {
+      display: block;
+      margin-bottom: 18px;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .content {
+      position: relative;
+      z-index: 10;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 100px 24px 32px;
+    }
+
+    .hero {
+      background: var(--hero);
+      border-radius: 30px;
+      padding: 42px 28px;
+      box-shadow: 0 20px 48px var(--shadow);
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-family: "Poppins", sans-serif;
+      font-size: clamp(2.6rem, 4vw, 4rem);
+      color: var(--heading);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: var(--secondary);
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .section-card {
+      display: none;
+      background: var(--card);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 18px 46px var(--shadow);
+      border: 1px solid rgba(144, 238, 144, 0.28);
+      margin-bottom: 28px;
+    }
+
+    .section-card.active {
+      display: block;
+    }
+
+    .section-card h1,
+    .section-card h2 {
+      font-family: "Poppins", sans-serif;
+      color: var(--heading);
+      margin-bottom: 16px;
+      font-weight: 700;
+      font-size: 32px;
+    }
+
+    .section-card p,
+    .section-card ul {
+      color: var(--primary);
+      line-height: 1.75;
+      font-size: 1rem;
+      font-weight: 400;
+    }
+
+    .section-card ul {
+      padding-left: 18px;
+      margin-top: 12px;
+    }
+
+    .section-card li {
+      margin-bottom: 8px;
+    }
+
+    .plant-animation {
+      display: block;
+      margin: 0 auto 22px;
+      max-width: 320px;
+      width: 100%;
+      border-radius: 24px;
+      box-shadow: 0 18px 42px rgba(44, 93, 54, 0.16);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    button {
+      border: none;
+      background: linear-gradient(135deg, #1B3A2F, #2E5E4E);
+      color: rgb(255, 255, 255);
+      padding: 14px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 700;
+      box-shadow: 0 16px 30px rgba(43, 122, 75, 0.24);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      font-family: "Poppins", sans-serif;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 34px rgba(43, 122, 75, 0.3);
+    }
+
+    #result {
+      margin-top: 18px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--secondary);
+      margin-top: 4px;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+  <nav id="sidebar">
+    <a onclick="showSection('home')">Home</a>
+    <a onclick="showSection('about')">About</a>
+    <a onclick="showSection('how')">How It Works</a>
+    <a onclick="showSection('members')">Members</a>
+    <a onclick="showSection('demo')">Demo</a>
+  </nav>
+
+  <div class="content">
+
+    <div class="hero">
+      <h1>Plantastic</h1>
+      <p>We warmly welcome you to our project presentation entitled “Plantastic: Automated Plant Watering System.” Our project is designed to help make plant care easier, more efficient, and more reliable through the use of technology. With the help of a soil moisture sensor and a microcontroller, the system is able to automatically water plants when needed, promoting healthier plant growth while saving time and effort.</p>
+    </div>
+
+    <section id="about" class="section-card">
+      <h1>ABOUT</h1>
+      <p>The Plantastic: Automated Plant Watering System is an innovative project designed to simplify and improve plant care through the use of modern technology. This system uses a soil moisture sensor to monitor the condition of the soil in real time. When the moisture level becomes low, the system automatically activates a water pump to supply the right amount of water needed by the plants.
+The project is powered by an ESP8266 microcontroller, which processes the data from the sensor and ensures efficient and accurate watering. By automating the irrigation process, the system helps conserve water, reduce manual effort, and promote healthier plant growth.
+This project aims to provide a practical, affordable, and reliable solution for home gardening and small-scale agriculture, making plant care more convenient for everyone.
+.</p>
+    </section>
+
+    <section id="how" class="section-card">
+      <h1>How It Works</h1>
+     <p> Step 1: The soil moisture sensor continuously monitors the condition of the soil.</p>
+<p>Step 2: The collected data will stored to the esp8266 through wifi, and analyzes the moisture level in real time.</p>
+<p>Step 3: Users are required to download the application to access and monitor the system’s data.</p>
+<p>Step 4: Users can access system data by entering their IP address and control the system directly through the application.</p>
+<p>Step 5: If the system detects that the soil is dry or below the required moisture level, it automatically activates the water pump to supply water.</p>
+<p>Step 6: Once the soil reaches the appropriate moisture level, the system stops the pump to prevent overwatering and conserve water.</p>
+    </section>
+
+    <section id="members" class="section-card">
+      <h1>Project Members</h1>
+      <ul>
+        <li>Bayonito, Althea D.</li>
+        <li>Cabrera, Randev Ian A.</li>
+        <li>Cas, Angelo</li>
+        <li>Deato, Jethro</li>
+        <li>Gallego, Aya Michaella</li>
+        <li>Gonzales, Mhikayla</li>
+        <li>Gregogio, Leolance</li>
+        <li>Pineda, Jerome</li>
+      </ul>
+    </section>
+
+    <section id="demo" class="section-card">
+      <h2>💧 System Simulation</h2>
+      <button onclick="checkSoil()">Check Soil Status</button>
+      <p id="result"></p>
+    </section>
+
+    <footer>
+      <p>© 2026 Plantastic</p>
+    </footer>
+
+  </div>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("sidebar").classList.toggle("show");
+    }
+
+    function showSection(id) {
+      const hero = document.querySelector(".hero");
+      const isHome = id === "home";
+
+      hero.style.display = isHome ? "block" : "none";
+
+      document.querySelectorAll(".section-card").forEach(section => {
+        section.classList.toggle("active", !isHome && section.id === id);
+      });
+
+      // ✅ AUTO HIDE SIDEBAR
+      document.getElementById("sidebar").classList.remove("show");
+    }
+
+    function checkSoil() {
+      const result = document.getElementById("result");
+      const moisture = Math.random();
+      result.textContent = moisture < 0.5
+        ? "Soil is DRY 🌵 → Pump ON 💧"
+        : "Soil is MOIST 🌿 → Pump OFF";
+    }
+  </script>
+
+</body>
+</html>
